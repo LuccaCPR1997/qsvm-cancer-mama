@@ -151,9 +151,9 @@ Os metadados estão em [`CITATION.cff`](CITATION.cff). No GitHub, use o botão *
 
 - BORBA, J. S. de; MAZIERO, J. Modelo híbrido de método kernel para computadores quânticos. *Revista Brasileira de Física Tecnológica Aplicada*, v. 9, n. 1, p. 51-64, 2022. https://arxiv.org/abs/2410.23315
 - BRASIL. Lei nº 12.732, de 22 de novembro de 2012. Dispõe sobre o primeiro tratamento de paciente com neoplasia maligna comprovada e estabelece prazo para seu início. *Diário Oficial da União*: seção 1, Brasília, DF, 23 nov. 2012. https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/L12732.htm
-- FACELI, K.; LORENA, A. C.; GAMA, J.; ALMEIDA, T. A. de; CARVALHO, A. C. P. L. F. de. *Inteligência artificial*: uma abordagem de aprendizado de máquina. 2. ed. Rio de Janeiro: LTC, 2021.
 - GOMES, N. D.; TOGNI, J.; RAMALHO, B. A. C.; LACERDA, K. J. C. C. de; FERREIRA, P. H. Introdução ao aprendizado de máquina quântico, suas aplicações e vantagens. *Revista Brasileira de Ensino de Física*, v. 46, e20240230, 2024. https://doi.org/10.1590/1806-9126-RBEF-2024-0230
 - INSTITUTO NACIONAL DE CÂNCER (Brasil). *Estimativa 2026*: incidência de câncer no Brasil. Rio de Janeiro: INCA, 2026. https://www.gov.br/inca/pt-br/assuntos/cancer/numeros/estimativa
+- IZBICKI, R.; SANTOS, T. M. dos. *Aprendizado de máquina*: uma abordagem estatística. São Carlos: Rafael Izbicki, 2020. E-book. ISBN 978-65-00-02410-4. http://www.rizbicki.ufscar.br/ame/
 - MCNEMAR, Q. Note on the sampling error of the difference between correlated proportions or percentages. *Psychometrika*, v. 12, n. 2, p. 153-157, 1947. https://doi.org/10.1007/BF02295996
 - MENDONÇA, S. et al. Dupla predição baseada em aprendizado de máquina para priorização de pacientes com câncer de mama no Sistema Único de Saúde. In: SEMISH, 53., 2026, Gramado. *Anais* [...]. Porto Alegre: SBC, 2026. https://sol.sbc.org.br/index.php/semish/article/view/43517
 
