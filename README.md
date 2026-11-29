@@ -167,4 +167,4 @@ Os metadados estão em [`CITATION.cff`](CITATION.cff). No GitHub, use o botão *
 
 Lucca Carnaúba Peixoto Rosário, mestrando do PPGI/UFAL.
 
-Distribuído sob a [licença MIT](LICENSE). O código contou com o apoio do assistente de IA Claude (Anthropic). O autor revisou todo o conteúdo e é responsável por ele.
+Distribuído sob a [licença MIT](LICENSE).
