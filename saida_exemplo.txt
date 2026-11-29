@@ -1,0 +1,44 @@
+Base: 569 biópsias, 30 atributos, 212 malignas
+Treino: 455 amostras | Teste: 114 amostras (42 malignas)
+Variância guardada pelo PCA com 8 componentes: 92.8%
+
+Circuito ZZFeatureMap (8 qubits, reps=2): 16 H, 30 P, 28 CNOT, 256 amplitudes por estado
+
+Tabela 1 – Resultados no conjunto de teste
+Modelo                              Acurácia (%)  Sensib. (%)   FN   FP
+SVM RBF (referência, 30 atrib.)             98.2         95.2    2    0
+SVM linear (8 atrib.)                       96.5         92.9    3    1
+SVM RBF (8 atrib.)                          95.6         90.5    4    1
+QSVM ZZFeatureMap (α = 0.1)                 95.6         90.5    4    1
+
+Tabela 2 – QSVM por largura de banda (escolhido pela validação cruzada: α = 0.1)
+Modelo                              Acurácia (%)  Sensib. (%)   FN   FP
+α = 0.1                                     95.6         90.5    4    1
+α = 0.25                                    91.2         83.3    7    3
+α = 0.5                                     87.7         81.0    8    6
+α = 1.0                                     84.2         59.5   17    1
+
+Acurácia média na validação cruzada (5 partes):
+  SVM linear   96.5%
+  SVM RBF      97.6%
+  QSVM         95.4%
+
+QSVM por α: similaridade média (treino, fora da diagonal) e vetores de suporte
+  α = 0.1   similaridade = 0.624   vetores de suporte = 91 de 455 (20%)
+  α = 0.25  similaridade = 0.171   vetores de suporte = 146 de 455 (32%)
+  α = 0.5   similaridade = 0.027   vetores de suporte = 336 de 455 (74%)
+  α = 1.0   similaridade = 0.011   vetores de suporte = 415 de 455 (91%)
+
+Vetores de suporte dos modelos finais:
+  SVM RBF (30)   56
+  SVM linear     76
+  SVM RBF        66
+  QSVM           91
+
+Pares de amostras por α: 103.285 no treino e 51.870 teste x treino
+Tempo de ajuste:
+  SVM linear               0.07 s
+  SVM RBF                  0.33 s
+  QSVM (4 valores de α)    14.45 s
+
+Figuras salvas em figuras/
