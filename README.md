@@ -1,10 +1,29 @@
 # Kernels clássicos e quânticos em SVM: um estudo no diagnóstico de câncer de mama
 
+[![CI](https://github.com/LuccaCPR1997/qsvm-cancer-mama/actions/workflows/ci.yml/badge.svg)](https://github.com/LuccaCPR1997/qsvm-cancer-mama/actions/workflows/ci.yml)
+![Python 3.13](https://img.shields.io/badge/python-3.13-blue)
+![Qiskit 2.6.2](https://img.shields.io/badge/qiskit-2.6.2-6929C4)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](LICENSE)
+
 Código do estudo dirigido da disciplina **Tecnologias Digitais Emergentes (2026.2)** do Programa de Pós-Graduação em Informática (PPGI) da Universidade Federal de Alagoas (UFAL), ministrada pelo Prof. Dr. Rafael de Amorim Silva.
 
 **Pergunta:** um kernel quântico melhora a SVM na classificação de tumores de mama?
 
 **Resposta:** nesta base, não. A SVM quântica (QSVM) empata com a SVM RBF, fica um tumor abaixo da SVM linear e leva mais de 30 vezes o tempo da RBF. Sem o ajuste da largura de banda α, ela memoriza o treino e deixa passar 17 dos 42 tumores malignos.
+
+📄 **Artigo completo:** [`docs/artigo.pdf`](docs/artigo.pdf)
+
+## Sumário
+
+- [O que o script faz](#o-que-o-script-faz)
+- [Estrutura do repositório](#estrutura-do-repositório)
+- [Como rodar](#como-rodar)
+- [Testes e reprodutibilidade](#testes-e-reprodutibilidade)
+- [Resultados](#resultados)
+- [Figuras](#figuras)
+- [Limitações e trabalhos futuros](#limitações-e-trabalhos-futuros)
+- [Como citar](#como-citar)
+- [Referências](#referências)
 
 ## O que o script faz
 
@@ -18,6 +37,24 @@ Código do estudo dirigido da disciplina **Tecnologias Digitais Emergentes (2026
 5. Como referência, treina também a SVM RBF com os 30 atributos originais.
 6. Imprime as tabelas do artigo e salva as figuras em `figuras/`.
 
+## Estrutura do repositório
+
+```
+qsvm-cancer-mama/
+├── qsvm_simples.py           # script completo: dados, modelos, tabelas e figuras
+├── requirements.txt          # dependências com versões fixadas
+├── requirements-dev.txt      # dependências + pytest
+├── saida_exemplo.txt         # saída de uma execução de referência
+├── figuras/                  # figuras geradas pelo script (as mesmas do artigo)
+├── tests/
+│   └── test_resultados.py    # roda o script e confere os números do artigo
+├── docs/
+│   └── artigo.pdf            # artigo no formato ABNT
+├── .github/workflows/ci.yml  # integração contínua (GitHub Actions)
+├── CITATION.cff              # metadados para citação
+└── LICENSE                   # licença MIT
+```
+
 ## Como rodar
 
 Use Python 3.13. Num computador comum, sem hardware quântico, o script roda em menos de 1 minuto.
@@ -29,7 +66,20 @@ pip install -r requirements.txt
 python qsvm_simples.py
 ```
 
-A saída completa de uma execução está em [`saida_exemplo.txt`](saida_exemplo.txt).
+A saída completa de uma execução está em [`saida_exemplo.txt`](saida_exemplo.txt), e as figuras são salvas na pasta `figuras/` do diretório em que o script for executado.
+
+Para mudar o número de qubits, as grades de hiperparâmetros ou a semente, edite as constantes no início do script (`N_QUBITS`, `GRADE_C`, `GRADE_GAMMA`, `GRADE_ALFA`, `SEMENTE`). O custo da simulação dobra a cada qubit a mais.
+
+## Testes e reprodutibilidade
+
+Todas as fontes de aleatoriedade estão fixadas (`random_state = 42`), e as versões das bibliotecas também. Com isso, as métricas saem idênticas às do artigo. Os testes rodam o script completo e conferem a Tabela 1, a Tabela 2, a variância do PCA, a composição do circuito, os sinais de memorização sem ajuste de α e a geração das figuras:
+
+```bash
+pip install -r requirements-dev.txt
+pytest -v tests
+```
+
+O mesmo teste roda automaticamente no GitHub Actions a cada push e a cada pull request.
 
 ## Resultados
 
@@ -65,12 +115,20 @@ Outros números do estudo:
 |---|---|---|
 | ![circuito](figuras/circuito_zzfeaturemap_3qubits.png) | ![kernel](figuras/matrizes_kernel.png) | ![confusão](figuras/matrizes_confusao.png) |
 
-## Limitações
+## Limitações e trabalhos futuros
 
 - A simulação é ideal, sem ruído, o que representa o melhor caso para a QSVM.
 - Há uma única divisão treino/teste. Com 114 amostras de teste, cada ponto percentual equivale a cerca de uma amostra.
 - Foram testados um só mapa de atributos e 8 qubits.
 - O menor α testado (0,1) foi o escolhido, então vale testar valores menores.
+
+Cada limitação aponta um próximo passo: executar o kernel em hardware quântico real, repetir o experimento em várias divisões treino/teste, testar outros mapas de atributos com mais qubits e ampliar a grade de α.
+
+## Como citar
+
+Os metadados estão em [`CITATION.cff`](CITATION.cff). No GitHub, use o botão **Cite this repository**. Em formato ABNT:
+
+> ROSÁRIO, Lucca Carnaúba Peixoto. **Kernels clássicos e quânticos em SVM**: um estudo no diagnóstico de câncer de mama. Maceió: PPGI/UFAL, 2026. Disponível em: https://github.com/LuccaCPR1997/qsvm-cancer-mama.
 
 ## Referências
 
@@ -84,4 +142,4 @@ Outros números do estudo:
 
 Lucca Carnaúba Peixoto Rosário, mestrando do PPGI/UFAL.
 
-O código contou com o apoio do assistente de IA Claude (Anthropic). O autor revisou todo o conteúdo e é responsável por ele.
+Distribuído sob a [licença MIT](LICENSE). O código contou com o apoio do assistente de IA Claude (Anthropic). O autor revisou todo o conteúdo e é responsável por ele.

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Se usar este código, cite-o como abaixo."
+title: "Kernels clássicos e quânticos em SVM: um estudo no diagnóstico de câncer de mama"
+type: software
+authors:
+  - family-names: "Rosário"
+    given-names: "Lucca Carnaúba Peixoto"
+    affiliation: "Programa de Pós-Graduação em Informática (PPGI), Universidade Federal de Alagoas (UFAL)"
+repository-code: "https://github.com/LuccaCPR1997/qsvm-cancer-mama"
+license: MIT
+date-released: "2026-11-29"
+keywords:
+  - support vector machines
+  - quantum kernel
+  - quantum machine learning
+  - breast cancer
+  - qiskit
