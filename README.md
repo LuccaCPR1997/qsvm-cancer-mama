@@ -72,7 +72,7 @@ Para mudar o número de qubits, as grades de hiperparâmetros ou a semente, edit
 
 ## Testes e reprodutibilidade
 
-Todas as fontes de aleatoriedade estão fixadas (`random_state = 42`), e as versões das bibliotecas também. Com isso, as métricas saem idênticas às do artigo. Os testes rodam o script completo e conferem a Tabela 1, a Tabela 2, a variância do PCA, a composição do circuito, os sinais de memorização sem ajuste de α e a geração das figuras:
+Todas as fontes de aleatoriedade estão fixadas (`random_state = 42`), e as versões das bibliotecas também. Com isso, as métricas saem idênticas às do artigo. Os testes rodam o script completo e conferem a Tabela 1 e a Tabela 2 (acurácia, sensibilidade, especificidade, precisão, F1, AUC, FN e FP), a variância do PCA, a composição do circuito, os sinais de memorização sem ajuste de α e a geração das figuras:
 
 ```bash
 pip install -r requirements-dev.txt
@@ -83,23 +83,27 @@ O mesmo teste roda automaticamente no GitHub Actions a cada push e a cada pull r
 
 ## Resultados
 
-Conjunto de teste: 114 amostras, sendo 42 malignas.
+Conjunto de teste: 114 amostras, sendo 42 malignas. Valores em %, exceto a AUC. Sensibilidade e *recall* são a mesma métrica.
 
-| Modelo | Atributos | Acurácia (%) | Sensibilidade (%) | FN | FP |
-|---|---:|---:|---:|---:|---:|
-| SVM RBF (referência) | 30 | 98,2 | 95,2 | 2 | 0 |
-| SVM linear | 8 | 96,5 | 92,9 | 3 | 1 |
-| SVM RBF | 8 | 95,6 | 90,5 | 4 | 1 |
-| QSVM (ZZFeatureMap, α = 0,1) | 8 | 95,6 | 90,5 | 4 | 1 |
+| Modelo | Atrib. | Acurácia | Sensibilidade | Especificidade | Precisão | F1 | AUC | FN | FP |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| SVM RBF (referência) | 30 | 98,2 | 95,2 | 100,0 | 100,0 | 97,6 | 0,996 | 2 | 0 |
+| SVM linear | 8 | 96,5 | 92,9 | 98,6 | 97,5 | 95,1 | 0,996 | 3 | 1 |
+| SVM RBF | 8 | 95,6 | 90,5 | 98,6 | 97,4 | 93,8 | 0,997 | 4 | 1 |
+| QSVM (ZZFeatureMap, α = 0,1) | 8 | 95,6 | 90,5 | 98,6 | 97,4 | 93,8 | 0,996 | 4 | 1 |
+
+A AUC praticamente igual (0,996 a 0,997) mostra que os três modelos ordenam os casos quase da mesma forma. As diferenças aparecem só no limiar de decisão.
 
 Efeito da largura de banda na QSVM (α = 0,1 foi escolhido pela validação cruzada):
 
-| α | Acurácia (%) | Sensibilidade (%) | FN | Vetores de suporte |
-|---|---:|---:|---:|---:|
-| 0,1 | 95,6 | 90,5 | 4 | 91 de 455 (20%) |
-| 0,25 | 91,2 | 83,3 | 7 | 146 de 455 (32%) |
-| 0,5 | 87,7 | 81,0 | 8 | 336 de 455 (74%) |
-| 1 (sem ajuste) | 84,2 | 59,5 | 17 | 415 de 455 (91%) |
+| α | Acurácia | Sensibilidade | Especificidade | Precisão | F1 | AUC | FN | Vetores de suporte |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0,1 | 95,6 | 90,5 | 98,6 | 97,4 | 93,8 | 0,996 | 4 | 91 de 455 (20%) |
+| 0,25 | 91,2 | 83,3 | 95,8 | 92,1 | 87,5 | 0,979 | 7 | 146 de 455 (32%) |
+| 0,5 | 87,7 | 81,0 | 91,7 | 85,0 | 82,9 | 0,953 | 8 | 336 de 455 (74%) |
+| 1 (sem ajuste) | 84,2 | 59,5 | 98,6 | 96,2 | 73,5 | 0,906 | 17 | 415 de 455 (91%) |
+
+Sem ajuste, a precisão (96,2%) e a especificidade (98,6%) parecem boas. Já a sensibilidade (59,5%) e o F1 (73,5%) mostram que o modelo deixa passar 17 cânceres. Por isso não basta olhar uma métrica só.
 
 Outros números do estudo:
 

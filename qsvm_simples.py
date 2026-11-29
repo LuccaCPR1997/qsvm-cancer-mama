@@ -21,7 +21,8 @@ from qiskit.circuit.library import zz_feature_map
 from qiskit_machine_learning.kernels import FidelityStatevectorKernel
 from sklearn.datasets import load_breast_cancer
 from sklearn.decomposition import PCA
-from sklearn.metrics import accuracy_score, confusion_matrix, recall_score
+from sklearn.metrics import (accuracy_score, confusion_matrix, f1_score,
+                             precision_score, recall_score, roc_auc_score)
 from sklearn.model_selection import GridSearchCV, train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import MinMaxScaler, StandardScaler
@@ -38,13 +39,21 @@ PASTA_FIG = Path("figuras")
 # --------------------------------------------------------------------------
 # Utilidades
 # --------------------------------------------------------------------------
-def avaliar(nome, y_real, y_prev):
-    """Retorna as métricas usadas no artigo (classe positiva = maligno = 1)."""
+def avaliar(nome, y_real, y_prev, escore):
+    """Métricas do artigo (classe positiva = maligno = 1).
+
+    `escore` é a saída contínua do modelo (decision_function), usada na AUC.
+    Sensibilidade e recall são a mesma métrica.
+    """
     tn, fp, fn, tp = confusion_matrix(y_real, y_prev, labels=[0, 1]).ravel()
     return {
         "modelo": nome,
         "acuracia": 100 * accuracy_score(y_real, y_prev),
         "sensibilidade": 100 * recall_score(y_real, y_prev),
+        "especificidade": 100 * tn / (tn + fp),
+        "precisao": 100 * precision_score(y_real, y_prev, zero_division=0),
+        "f1": 100 * f1_score(y_real, y_prev),
+        "auc": roc_auc_score(y_real, escore),
         "fn": int(fn),
         "fp": int(fp),
     }
@@ -52,10 +61,13 @@ def avaliar(nome, y_real, y_prev):
 
 def imprimir_tabela(linhas, titulo):
     print(f"\n{titulo}")
-    print(f"{'Modelo':<34}{'Acurácia (%)':>14}{'Sensib. (%)':>13}{'FN':>5}{'FP':>5}")
+    print(f"{'Modelo':<34}{'Acur.':>7}{'Sens.':>7}{'Espec.':>8}{'Prec.':>7}"
+          f"{'F1':>7}{'AUC':>7}{'FN':>5}{'FP':>5}")
     for r in linhas:
-        print(f"{r['modelo']:<34}{r['acuracia']:>14.1f}{r['sensibilidade']:>13.1f}"
-              f"{r['fn']:>5}{r['fp']:>5}")
+        print(f"{r['modelo']:<34}{r['acuracia']:>7.1f}{r['sensibilidade']:>7.1f}"
+              f"{r['especificidade']:>8.1f}{r['precisao']:>7.1f}{r['f1']:>7.1f}"
+              f"{r['auc']:>7.3f}{r['fn']:>5}{r['fp']:>5}")
+    print("(valores em %, exceto AUC; sensibilidade = recall)")
 
 
 def similaridade_media(K):
@@ -97,8 +109,9 @@ resultados, tempos, vetores, media_cv = [], {}, {}, {}
 pad30 = StandardScaler().fit(X_tr)
 ref = GridSearchCV(SVC(kernel="rbf"), {"C": GRADE_C, "gamma": GRADE_GAMMA}, cv=5)
 ref.fit(pad30.transform(X_tr), y_tr)
+X_te30 = pad30.transform(X_te)
 resultados.append(avaliar("SVM RBF (referência, 30 atrib.)", y_te,
-                          ref.predict(pad30.transform(X_te))))
+                          ref.predict(X_te30), ref.decision_function(X_te30)))
 vetores["SVM RBF (30)"] = ref.best_estimator_.n_support_.sum()
 
 # --------------------------------------------------------------------------
@@ -107,14 +120,14 @@ vetores["SVM RBF (30)"] = ref.best_estimator_.n_support_.sum()
 t0 = time.perf_counter()
 lin = GridSearchCV(SVC(kernel="linear"), {"C": GRADE_C}, cv=5).fit(A, y_tr)
 tempos["SVM linear"] = time.perf_counter() - t0
-resultados.append(avaliar("SVM linear (8 atrib.)", y_te, lin.predict(B)))
+resultados.append(avaliar("SVM linear (8 atrib.)", y_te, lin.predict(B), lin.decision_function(B)))
 vetores["SVM linear"] = lin.best_estimator_.n_support_.sum()
 media_cv["SVM linear"] = 100 * lin.best_score_
 
 t0 = time.perf_counter()
 rbf = GridSearchCV(SVC(kernel="rbf"), {"C": GRADE_C, "gamma": GRADE_GAMMA}, cv=5).fit(A, y_tr)
 tempos["SVM RBF"] = time.perf_counter() - t0
-resultados.append(avaliar("SVM RBF (8 atrib.)", y_te, rbf.predict(B)))
+resultados.append(avaliar("SVM RBF (8 atrib.)", y_te, rbf.predict(B), rbf.decision_function(B)))
 vetores["SVM RBF"] = rbf.best_estimator_.n_support_.sum()
 media_cv["SVM RBF"] = 100 * rbf.best_score_
 
@@ -136,7 +149,8 @@ for alfa in GRADE_ALFA:
     busca = GridSearchCV(SVC(kernel="precomputed"), {"C": GRADE_C}, cv=5).fit(K_tr, y_tr)
     por_alfa[alfa] = {
         "cv": 100 * busca.best_score_,
-        "teste": avaliar(f"α = {alfa}", y_te, busca.predict(K_te)),
+        "teste": avaliar(f"α = {alfa}", y_te, busca.predict(K_te),
+                         busca.decision_function(K_te)),
         "vetores": busca.best_estimator_.n_support_.sum(),
         "similaridade": similaridade_media(K_tr),
         "K_tr": K_tr,

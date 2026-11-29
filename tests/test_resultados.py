@@ -35,24 +35,25 @@ def test_dados_e_pca(saida):
     assert "16 H, 30 P, 28 CNOT, 256 amplitudes" in texto
 
 
+# Colunas: acurácia, sensibilidade (recall), especificidade, precisão, F1, AUC, FN, FP
 @pytest.mark.parametrize("rotulo, esperado", [
-    ("SVM RBF (referência, 30 atrib.)", [98.2, 95.2, 2, 0]),
-    ("SVM linear (8 atrib.)", [96.5, 92.9, 3, 1]),
-    ("SVM RBF (8 atrib.)", [95.6, 90.5, 4, 1]),
-    ("QSVM ZZFeatureMap (α = 0.1)", [95.6, 90.5, 4, 1]),
+    ("SVM RBF (referência, 30 atrib.)", [98.2, 95.2, 100.0, 100.0, 97.6, 0.996, 2, 0]),
+    ("SVM linear (8 atrib.)", [96.5, 92.9, 98.6, 97.5, 95.1, 0.996, 3, 1]),
+    ("SVM RBF (8 atrib.)", [95.6, 90.5, 98.6, 97.4, 93.8, 0.997, 4, 1]),
+    ("QSVM ZZFeatureMap (α = 0.1)", [95.6, 90.5, 98.6, 97.4, 93.8, 0.996, 4, 1]),
 ])
 def test_tabela_1(saida, rotulo, esperado):
-    assert linha(saida[0], rotulo)[-4:] == esperado
+    assert linha(saida[0], rotulo)[-8:] == esperado
 
 
 @pytest.mark.parametrize("alfa, esperado", [
-    ("0.1", [95.6, 90.5, 4, 1]),
-    ("0.25", [91.2, 83.3, 7, 3]),
-    ("0.5", [87.7, 81.0, 8, 6]),
-    ("1.0", [84.2, 59.5, 17, 1]),
+    ("0.1", [95.6, 90.5, 98.6, 97.4, 93.8, 0.996, 4, 1]),
+    ("0.25", [91.2, 83.3, 95.8, 92.1, 87.5, 0.979, 7, 3]),
+    ("0.5", [87.7, 81.0, 91.7, 85.0, 82.9, 0.953, 8, 6]),
+    ("1.0", [84.2, 59.5, 98.6, 96.2, 73.5, 0.906, 17, 1]),
 ])
 def test_tabela_2_largura_de_banda(saida, alfa, esperado):
-    assert linha(saida[0], f"α = {alfa}")[-4:] == esperado
+    assert linha(saida[0], f"α = {alfa}")[-8:] == esperado
 
 
 def test_memorizacao_sem_ajuste(saida):

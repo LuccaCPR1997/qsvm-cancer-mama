@@ -5,18 +5,20 @@ Variância guardada pelo PCA com 8 componentes: 92.8%
 Circuito ZZFeatureMap (8 qubits, reps=2): 16 H, 30 P, 28 CNOT, 256 amplitudes por estado
 
 Tabela 1 – Resultados no conjunto de teste
-Modelo                              Acurácia (%)  Sensib. (%)   FN   FP
-SVM RBF (referência, 30 atrib.)             98.2         95.2    2    0
-SVM linear (8 atrib.)                       96.5         92.9    3    1
-SVM RBF (8 atrib.)                          95.6         90.5    4    1
-QSVM ZZFeatureMap (α = 0.1)                 95.6         90.5    4    1
+Modelo                              Acur.  Sens.  Espec.  Prec.     F1    AUC   FN   FP
+SVM RBF (referência, 30 atrib.)      98.2   95.2   100.0  100.0   97.6  0.996    2    0
+SVM linear (8 atrib.)                96.5   92.9    98.6   97.5   95.1  0.996    3    1
+SVM RBF (8 atrib.)                   95.6   90.5    98.6   97.4   93.8  0.997    4    1
+QSVM ZZFeatureMap (α = 0.1)          95.6   90.5    98.6   97.4   93.8  0.996    4    1
+(valores em %, exceto AUC; sensibilidade = recall)
 
 Tabela 2 – QSVM por largura de banda (escolhido pela validação cruzada: α = 0.1)
-Modelo                              Acurácia (%)  Sensib. (%)   FN   FP
-α = 0.1                                     95.6         90.5    4    1
-α = 0.25                                    91.2         83.3    7    3
-α = 0.5                                     87.7         81.0    8    6
-α = 1.0                                     84.2         59.5   17    1
+Modelo                              Acur.  Sens.  Espec.  Prec.     F1    AUC   FN   FP
+α = 0.1                              95.6   90.5    98.6   97.4   93.8  0.996    4    1
+α = 0.25                             91.2   83.3    95.8   92.1   87.5  0.979    7    3
+α = 0.5                              87.7   81.0    91.7   85.0   82.9  0.953    8    6
+α = 1.0                              84.2   59.5    98.6   96.2   73.5  0.906   17    1
+(valores em %, exceto AUC; sensibilidade = recall)
 
 Acurácia média na validação cruzada (5 partes):
   SVM linear   96.5%
@@ -37,8 +39,8 @@ Vetores de suporte dos modelos finais:
 
 Pares de amostras por α: 103.285 no treino e 51.870 teste x treino
 Tempo de ajuste:
-  SVM linear               0.07 s
-  SVM RBF                  0.33 s
-  QSVM (4 valores de α)    14.45 s
+  SVM linear               0.06 s
+  SVM RBF                  0.36 s
+  QSVM (4 valores de α)    16.79 s
 
 Figuras salvas em figuras/
