@@ -105,6 +105,19 @@ Efeito da largura de banda na QSVM (α = 0,1 foi escolhido pela validação cruz
 
 Sem ajuste, a precisão (96,2%) e a especificidade (98,6%) parecem boas. Já a sensibilidade (59,5%) e o F1 (73,5%) mostram que o modelo deixa passar 17 cânceres. Por isso não basta olhar uma métrica só.
 
+Comparação estatística (teste exato de McNemar no conjunto de teste):
+
+| Comparação | b (A acerta, B erra) | c (A erra, B acerta) | p |
+|---|---:|---:|---:|
+| SVM linear × QSVM | 2 | 1 | 1,000 |
+| SVM RBF × QSVM | 1 | 1 | 1,000 |
+| SVM linear × SVM RBF | 1 | 0 | 1,000 |
+| QSVM α = 0,1 × α = 1 | 16 | 3 | 0,004 |
+
+Os kernels não diferem estatisticamente entre si. Já o ajuste de α faz diferença significativa.
+
+Hiperparâmetros escolhidos pela validação cruzada: SVM linear com C = 1; SVM RBF com C = 10 e γ = 0,1; QSVM com α = 0,1 e C = 10; SVM RBF de referência (30 atributos) com C = 10 e γ = 0,01.
+
 Outros números do estudo:
 
 - **Validação cruzada:** a QSVM teve a menor acurácia média dos três modelos (95,4%).
@@ -141,7 +154,14 @@ Os metadados estão em [`CITATION.cff`](CITATION.cff). No GitHub, use o botão *
 - FACELI, K.; LORENA, A. C.; GAMA, J.; ALMEIDA, T. A. de; CARVALHO, A. C. P. L. F. de. *Inteligência artificial*: uma abordagem de aprendizado de máquina. 2. ed. Rio de Janeiro: LTC, 2021.
 - GOMES, N. D.; TOGNI, J.; RAMALHO, B. A. C.; LACERDA, K. J. C. C. de; FERREIRA, P. H. Introdução ao aprendizado de máquina quântico, suas aplicações e vantagens. *Revista Brasileira de Ensino de Física*, v. 46, e20240230, 2024. https://doi.org/10.1590/1806-9126-RBEF-2024-0230
 - INSTITUTO NACIONAL DE CÂNCER (Brasil). *Estimativa 2026*: incidência de câncer no Brasil. Rio de Janeiro: INCA, 2026. https://www.gov.br/inca/pt-br/assuntos/cancer/numeros/estimativa
+- MCNEMAR, Q. Note on the sampling error of the difference between correlated proportions or percentages. *Psychometrika*, v. 12, n. 2, p. 153-157, 1947. https://doi.org/10.1007/BF02295996
 - MENDONÇA, S. et al. Dupla predição baseada em aprendizado de máquina para priorização de pacientes com câncer de mama no Sistema Único de Saúde. In: SEMISH, 53., 2026, Gramado. *Anais* [...]. Porto Alegre: SBC, 2026. https://sol.sbc.org.br/index.php/semish/article/view/43517
+
+### Dados e software
+
+- WOLBERG, W.; MANGASARIAN, O.; STREET, N.; STREET, W. *Breast Cancer Wisconsin (Diagnostic)*. UCI Machine Learning Repository, 1993. https://doi.org/10.24432/C5DW2B
+- JAVADI-ABHARI, A. et al. Quantum computing with Qiskit. *arXiv*, 2405.08810, 2024. https://doi.org/10.48550/arXiv.2405.08810
+- PEDREGOSA, F. et al. Scikit-learn: machine learning in Python. *Journal of Machine Learning Research*, v. 12, p. 2825-2830, 2011.
 
 ## Autor
 

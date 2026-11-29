@@ -68,3 +68,17 @@ def test_figuras_geradas(saida):
     for nome in ["circuito_zzfeaturemap_3qubits.png", "matrizes_kernel.png",
                  "matrizes_confusao.png"]:
         assert (pasta / "figuras" / nome).stat().st_size > 10_000
+
+
+def test_mcnemar(saida):
+    texto, _ = saida
+    assert "SVM linear x QSVM          b =  2  c =  1  p = 1.0000" in texto
+    assert "SVM RBF x QSVM             b =  1  c =  1  p = 1.0000" in texto
+    assert "QSVM α = 0.1 x α = 1.0     b = 16  c =  3  p = 0.0044" in texto
+
+
+def test_hiperparametros(saida):
+    texto, _ = saida
+    assert "SVM linear    {'C': 1}" in texto
+    assert "SVM RBF       {'C': 10, 'gamma': 0.1}" in texto
+    assert "QSVM          α = 0.1, C = 10" in texto

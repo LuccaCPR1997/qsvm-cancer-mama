@@ -31,6 +31,18 @@ QSVM por α: similaridade média (treino, fora da diagonal) e vetores de suporte
   α = 0.5   similaridade = 0.027   vetores de suporte = 336 de 455 (74%)
   α = 1.0   similaridade = 0.011   vetores de suporte = 415 de 455 (91%)
 
+Teste exato de McNemar no conjunto de teste (b = A acerta e B erra; c = o contrário):
+  SVM linear x QSVM          b =  2  c =  1  p = 1.0000
+  SVM RBF x QSVM             b =  1  c =  1  p = 1.0000
+  SVM linear x SVM RBF       b =  1  c =  0  p = 1.0000
+  QSVM α = 0.1 x α = 1.0     b = 16  c =  3  p = 0.0044
+
+Hiperparâmetros escolhidos pela validação cruzada:
+  SVM RBF (30)  {'C': 10, 'gamma': 0.01}
+  SVM linear    {'C': 1}
+  SVM RBF       {'C': 10, 'gamma': 0.1}
+  QSVM          α = 0.1, C = 10
+
 Vetores de suporte dos modelos finais:
   SVM RBF (30)   56
   SVM linear     76
@@ -39,8 +51,8 @@ Vetores de suporte dos modelos finais:
 
 Pares de amostras por α: 103.285 no treino e 51.870 teste x treino
 Tempo de ajuste:
-  SVM linear               0.06 s
-  SVM RBF                  0.36 s
-  QSVM (4 valores de α)    16.79 s
+  SVM linear               0.08 s
+  SVM RBF                  0.37 s
+  QSVM (4 valores de α)    17.34 s
 
 Figuras salvas em figuras/

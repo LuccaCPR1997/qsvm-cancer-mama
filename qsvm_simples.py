@@ -19,6 +19,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from qiskit.circuit.library import zz_feature_map
 from qiskit_machine_learning.kernels import FidelityStatevectorKernel
+from scipy.stats import binomtest
 from sklearn.datasets import load_breast_cancer
 from sklearn.decomposition import PCA
 from sklearn.metrics import (accuracy_score, confusion_matrix, f1_score,
@@ -68,6 +69,18 @@ def imprimir_tabela(linhas, titulo):
               f"{r['especificidade']:>8.1f}{r['precisao']:>7.1f}{r['f1']:>7.1f}"
               f"{r['auc']:>7.3f}{r['fn']:>5}{r['fp']:>5}")
     print("(valores em %, exceto AUC; sensibilidade = recall)")
+
+
+def mcnemar(y_real, prev_a, prev_b):
+    """Teste exato de McNemar (binomial) entre dois classificadores no mesmo teste.
+
+    Retorna (b, c, p): b = A acerta e B erra; c = A erra e B acerta.
+    """
+    acerto_a, acerto_b = prev_a == y_real, prev_b == y_real
+    b = int((acerto_a & ~acerto_b).sum())
+    c = int((~acerto_a & acerto_b).sum())
+    p = binomtest(min(b, c), b + c, 0.5).pvalue if b + c else 1.0
+    return b, c, p
 
 
 def similaridade_media(K):
@@ -155,6 +168,7 @@ for alfa in GRADE_ALFA:
         "similaridade": similaridade_media(K_tr),
         "K_tr": K_tr,
         "y_prev": busca.predict(K_te),
+        "C": busca.best_params_["C"],
     }
 tempos["QSVM (4 valores de α)"] = time.perf_counter() - t0
 
@@ -182,6 +196,23 @@ for a in GRADE_ALFA:
     print(f"  α = {a:<5} similaridade = {d['similaridade']:.3f}   "
           f"vetores de suporte = {d['vetores']} de {len(y_tr)} "
           f"({100 * d['vetores'] / len(y_tr):.0f}%)")
+
+print("\nTeste exato de McNemar no conjunto de teste (b = A acerta e B erra; c = o contrário):")
+pares = [
+    ("SVM linear x QSVM", lin.predict(B), melhor["y_prev"]),
+    ("SVM RBF x QSVM", rbf.predict(B), melhor["y_prev"]),
+    ("SVM linear x SVM RBF", lin.predict(B), rbf.predict(B)),
+    (f"QSVM α = {alfa_escolhido} x α = 1.0", melhor["y_prev"], por_alfa[1.0]["y_prev"]),
+]
+for nome, pa, pb in pares:
+    b, c, p = mcnemar(y_te, pa, pb)
+    print(f"  {nome:<26} b = {b:>2}  c = {c:>2}  p = {p:.4f}")
+
+print("\nHiperparâmetros escolhidos pela validação cruzada:")
+print(f"  SVM RBF (30)  {ref.best_params_}")
+print(f"  SVM linear    {lin.best_params_}")
+print(f"  SVM RBF       {rbf.best_params_}")
+print(f"  QSVM          α = {alfa_escolhido}, C = {melhor['C']}")
 
 print("\nVetores de suporte dos modelos finais:")
 for k, v in vetores.items():
